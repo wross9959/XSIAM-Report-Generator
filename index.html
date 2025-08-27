@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Incident Report Generator (Local)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 1 16 0" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="12" cy="12" r="3.5" stroke="var(--primary)" stroke-width="2"/>
+        </svg>
+        <h1>Incident Report Generator</h1>
+      </div>
+      <div class="tabs">
+        <div class="tab active" data-tab="home">Home</div>
+        <div class="tab" data-tab="new">New Incident</div>
+        <div class="right"></div>
+        <button class="ghost small" id="exportRepo">Export JSON</button>
+        <input class="hidden" type="file" id="importRepoInput" accept="application/json"/>
+        <button class="ghost small" id="importRepo">Import JSON</button>
+        <button class="ghost small" id="clearRepo">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="card">
+      <div class="h">Saved Incidents (local only)</div>
+      <p class="muted">Items are stored in your browser’s <b>localStorage</b> (offline). You can export/import the whole repository as JSON above.</p>
+      <div id="homeTableWrap"></div>
+    </section>
+
+    <!-- WIZARD -->
+    <section id="new" class="card hidden">
+      <div class="stepper" id="stepper"></div>
+      <form id="wizard" class="grid"></form>
+      <div class="controls">
+        <button type="button" id="prevBtn">Back</button>
+        <button type="button" class="primary" id="nextBtn">Next</button>
+        <button type="button" class="ghost" id="saveDraftBtn">Save Draft</button>
+        <div class="right"></div>
+        <button type="button" id="exportMD">Export .md</button>
+        <button type="button" id="exportTXT">Export .txt</button>
+        <button type="button" id="exportDOC" class="warn">Export Word (.doc)</button>
+      </div>
+      <div class="footer-note">
+        Tip: Exports use your current inputs; saving adds the incident to the Home list.
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
